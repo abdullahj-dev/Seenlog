@@ -19,7 +19,7 @@ $$;
 
 -- First admin. EDIT THE EMAIL.
 insert into public.admins (user_id)
-select id from auth.users where lower(email) = lower('ShadowCrimsonOfficial@gmail.com')
+select id from auth.users where lower(email) = lower('you@example.com')
 on conflict do nothing;
 
 create or replace function public.admin_stats() returns json
@@ -39,7 +39,8 @@ begin
   );
 end $$;
 
-create or replace function public.admin_users()
+drop function if exists public.admin_users();
+create function public.admin_users()
 returns table (id uuid, email text, username text, is_public boolean, is_featured boolean, entries bigint, joined timestamptz, last_seen timestamptz)
 language plpgsql stable security definer set search_path = public as $$
 begin
