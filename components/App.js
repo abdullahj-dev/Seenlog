@@ -15,6 +15,7 @@ import Views from '@/components/shell/Views';
 import Popup from '@/components/shell/Popup';
 import Overlays from '@/components/shell/Overlays';
 import { markDirty, flushDirty, hasDirty } from '@/lib/offline';
+import { titleLink } from '@/lib/sharelink';
 
 let M = SITE.ratingMode; // set from the viewer's own choice at the top of every render
 const K = 'seenlog_v1';
@@ -313,7 +314,9 @@ export default function App() {
   async function share(it) {
     const last = it.log?.at(-1)?.line;
     const t = `${it.title}${it.year ? ' (' + it.year + ')' : ''}${it.rating != null ? ', I rated it ' + fmt(it.rating) : ''}${last ? '. "' + last + '"' : ''}`;
-    try { if (navigator.share) await navigator.share({ title: it.title, text: t, url: location.origin }); else { await navigator.clipboard.writeText(t + ' ' + location.origin); say('Copied. Paste it anywhere.'); } } catch {}
+    // Titles from TMDB or AniList get a public page with only generic title info. Your list, notes and account stay private.
+    const url = titleLink(it);
+    try { if (navigator.share) await navigator.share(url ? { title: it.title, text: t, url } : { title: it.title, text: t }); else { await navigator.clipboard.writeText(url ? t + ' ' + url : t); say('Copied. Paste it anywhere.'); } } catch {}
   }
   function tweak(ch) { const o = { ...topt, ...ch }; setTopt(o); pickTonight(null, o); }
   function pickTonight(skip, o) {

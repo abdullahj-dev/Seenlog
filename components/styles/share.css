@@ -1,0 +1,20 @@
+.shared{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:22px;max-width:760px;margin:0 auto;padding:8px 0 24px}
+.shared .sposter{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:10px;border:1px solid var(--seam);background:var(--velvet)}
+.shared .sposter.blank{display:grid;place-items:center;text-align:center;padding:14px;color:var(--dim)}
+.shared .sbody{min-width:0}.shared h2{margin:0 0 6px;overflow-wrap:anywhere}
+.shared .srate{margin:10px 0 4px;color:var(--brass)}
+.shared .sov{line-height:1.65;color:var(--cream);overflow-wrap:anywhere}
+.shared .small{margin-top:18px;font-size:.8rem}
+@media (max-width:620px){.shared{grid-template-columns:1fr}.shared .sposter{max-width:240px;margin:0 auto}}
+.syear{max-width:760px;margin:0 auto;padding:8px 0 24px;min-width:0}
+.syear .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin:12px 0}
+.syear .stats div{background:var(--velvet);border:1px solid var(--seam);border-radius:10px;padding:12px;text-align:center}
+.syear .stats b{display:block;font-size:1.7rem;color:var(--brass)}.syear .stats span{color:var(--dim);font-size:.85rem}
+.syear .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:110px;align-items:end;margin:12px 0}
+.syear .months div{height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.syear .months i{display:block;width:100%;background:var(--brass);border-radius:3px 3px 0 0}.syear .months span{font-size:.7rem;color:var(--dim)}
+.syear h3{margin:20px 0 8px}
+.toprow{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
+.tcard{display:block;text-decoration:none;color:var(--cream);min-width:0}
+.tcard img,.tcard .blank{width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:8px;border:1px solid var(--seam);background:var(--velvet);display:grid;place-items:center;text-align:center;font-size:.8rem;color:var(--dim)}
+.tcard b{display:block;margin-top:5px;font-size:.85rem;overflow-wrap:anywhere}.tcard small{color:var(--brass)}

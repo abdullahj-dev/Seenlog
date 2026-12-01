@@ -112,3 +112,9 @@ Password rules: 8 or more characters when creating or changing a password (the c
 2. `/privacy` and `/terms` are plain pages. Edit the text in `app/privacy/page.js` and `app/terms/page.js`. Set `email` in `lib/config.js` if you want a public contact address on them. The footer links to both, to Contact (the feedback page), and carries the TMDB, AniList and JustWatch credits.
 3. Offline: `public/sw.js` caches the app shell, visited pages and posters, and only runs on the live site (not `npm run dev`). Edits made offline are kept on the device and sent to the account when the connection returns (`lib/offline.js`). If you change `sw.js`, bump `V` at the top so phones pick up the new one.
 4. Announcements: Admin, Notices tab. Pick a style and how long it shows. People can close a notice, which hides it on that device only.
+
+## Back to top and safe sharing
+
+- `components/ScrollTop.js`: round button, bottom right, shows after a long scroll and goes back to the top.
+- Share on a title now sends `/t/<key>` (`app/t/[key]/page.js`): a public page with the poster, year, genres and overview fetched from TMDB or AniList. The link holds only the title key and, if you rated it, the rating. It never shows a list, a name, notes or an account, and the page is not indexed by search engines. Adult titles show a not-found page. Custom titles (added by hand) have no page, so only the text is shared.
+- Share my year sends `/y/<year>?...` (`app/y/[year]/page.js`, `lib/yearlink.js`). The link itself carries the numbers: watches, titles, average rating, up to 3 genres from a fixed list, watches per month, and up to 6 top rated title keys. The page rebuilds a year-in-review from that and fetches posters from TMDB. Different people get different links, and no name, notes or account are included. Not indexed by search engines.

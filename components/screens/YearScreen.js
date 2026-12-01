@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Shelf from '@/components/Shelf';
 import { SITE } from '@/lib/config';
 import { useApp } from '@/components/AppContext';
+import { yearLink } from '@/lib/yearlink';
 
 export default function YearScreen() {
   const { card, fmt, lib, say } = useApp();
@@ -23,7 +24,9 @@ export default function YearScreen() {
   const bar = (n, max) => <i className="bt"><span className="barfill" style={{ width: (max ? (n / max) * 100 : 0) + '%' }} /></i>;
   async function shareYear() {
     const t = `My ${yr} on ${SITE.name}: ${dates.length} watches, ${inYear.length} titles${topG[0] ? ', top genre ' + topG[0][0] : ''}${yAvg != null ? ', average rating ' + fmt(yAvg) : ''}.`;
-    try { if (navigator.share) await navigator.share({ title: `My ${yr}`, text: t, url: location.origin }); else { await navigator.clipboard.writeText(t + ' ' + location.origin); say('Copied. Paste it anywhere.'); } } catch {}
+    // The link carries only these numbers and top titles, so every person's link is different and nothing private is shown.
+    const url = yearLink({ yr, watches: dates.length, titles: inYear.length, avg: yAvg, genres: topG.map((g) => g[0]), months: mC, top: yTop }, location.origin);
+    try { if (navigator.share) await navigator.share({ title: `My ${yr}`, text: t, url }); else { await navigator.clipboard.writeText(t + ' ' + url); say('Copied. Paste it anywhere.'); } } catch {}
   }
   const year = (
     <section>
